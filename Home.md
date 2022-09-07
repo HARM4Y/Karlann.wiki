@@ -2,6 +2,7 @@
 ## It's a kernel-based keylogger for Windows x64.
 ## Foreword：
 **Karlann** is a Windows kernel keylogger. Poc driver get the keyboard scancode by intercepting the IRP that WIN32K sent to KBDClass, then send the character converted from Scancode to Server through UDP.  
+`P.S. As of now, Karlann can bypass any existing Desktop and Kernel keyboard protection.`
 ## Description：
 #### Demo：  
 Get the keyboard input of notepad.exe  
