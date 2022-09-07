@@ -62,5 +62,5 @@ https://github.com/HighSchoolSoftwareClub/Windows-Research-Kernel-WRK-
 https://download.microsoft.com/download/1/6/1/161ba512-40e2-4cc9-843a-923143f3456c/translate.pdf  
 https://github.com/ParkHanbum/HypervisorKeylogger  
 https://github.com/minglinchen/WinKernelDev/tree/master/Kb_sniff_Mp  
-https://github.com/MiroKaku/libwsk
-https://github.com/akshath/SocketTest
+https://github.com/MiroKaku/libwsk  
+https://github.com/akshath/SocketTest  
