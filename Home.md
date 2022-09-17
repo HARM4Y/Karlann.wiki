@@ -44,8 +44,15 @@ Windows 10 x64 21H1(19043.1889) PASS        PASS        PASS
 Drivers can't be compiled in Debug version, 
 because the struct IO_REMOVE_LOCK has different definitions under Debug and Release.
 ```
-3.Use osrloader to load the driver  
-4.Use SocketTest to listen to the port set in global.h.  
+3. The system turns on the test mode, cmd is run as an administrator, enter `bcdedit /set testsigning on` and restart the computer  
+4. Drive log output (optional)  
+````
+Find the registry key: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\
+Create a new one Debug Print Filter, create a new dword value "default" under this key, the hexadecimal is 0xF, and then restart the computer
+DebugView as administrator, set `Capture->Capture Kernel` to display driver log
+````
+5.Use osrloader to load the driver  
+6.Use SocketTest to listen to the port set in global.h.  
 ![SocketTest](https://user-images.githubusercontent.com/41336794/188532624-a1cb49bf-748e-4fe9-ae2a-f7c3f41f2996.JPG)  
 ## License：
 **Karlann**, and all its submodules and repos, unless a license is otherwise specified, are licensed under **GPLv3** LICENSE.  
