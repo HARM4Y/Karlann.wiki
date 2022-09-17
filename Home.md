@@ -29,6 +29,7 @@ kbdclass!KeyboardClassDequeueRead（rewrite in Poc driver）
 1.It is recommended to run in Windows 8 x64 6.2 (9200) - Windows 10 X64 21H1 (19043.1889) environment.  
 ```
 System version:                  0903        0905        0906
+Windows 7 x64 6.1(7601) SP1			        PASS
 Windows 8  x64 6.2(9200)        NOTESTED    PASS        PASS
 Windows 8.1x64 6.3(9600)        PASS        NOTESTED    NT
 Windows 10 x64 1511(10586.164)  PASS        PASS        PASS
