@@ -44,8 +44,8 @@ Windows 10 x64 21H1(19043.1889) PASS        PASS        PASS
 Drivers can't be compiled in Debug version, 
 because the struct IO_REMOVE_LOCK has different definitions under Debug and Release.
 ```
-3. The system turns on the test mode, cmd is run as an administrator, enter `bcdedit /set testsigning on` and restart the computer  
-4. Drive log output (optional)  
+3.The system turns on the test mode, cmd is run as an administrator, enter `bcdedit /set testsigning on` and restart the computer  
+4.Drive log output (optional)  
 ````
 Find the registry key: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\
 Create a new one Debug Print Filter, create a new dword value "default" under this key, the hexadecimal is 0xF, and then restart the computer
