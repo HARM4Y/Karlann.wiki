@@ -1,5 +1,5 @@
 # KARLANN
-## It's a kernel-based keylogger for Windows x64.
+## It's a kernel-based keylogger for Windows x86/x64.
 ## Foreword：
 **Karlann** is a Windows kernel keylogger. Poc driver get the keyboard scancode by intercepting the IRP that WIN32K sent to KBDClass, then send the character converted from Scancode to Server through UDP.  
 ## Description：
@@ -17,6 +17,8 @@ The linked list is in the DeviceExtension of Kbdclass.sys which can be accessed 
 So when we get the List Head, we can use KeyboardClassDequeueRead to get the IRP and the FileObject.  
 3.The FileObject->DeviceObject will be restored in IoCancelIrp routine PocCancelOperation when keyboard is removed.  
 4.The libwsk library adjusted from c++ to c is used for sending characters through UDP.  
+5.Add function key mapping in Kbd.c->PocConfigureKeyMapping.
+6.Support Windows 7 x86 - Windows 10 x86.
 ```
 #### Undocument structure and function（kbdclass.sys）：
 ```
@@ -26,7 +28,7 @@ DeviceExtension->ReadQueue（DeviceExtension + READ_QUEUE_OFFSET_DE）
 kbdclass!KeyboardClassDequeueRead（rewrite in Poc driver）  
 ```
 ## Build & Installation：
-1.It is recommended to run in Windows 7 x64 6.1（7601）SP1 - Windows 10 X64 21H1 (19043.1889) environment.  
+1.It is recommended to run in Windows 7 x86/x64 6.1（7601）SP1 - Windows 10 x86/X64 21H1 (19043.1889) environment.  
 ```
 System version:                  0903        0905        0906
 Windows 7 x64 6.1(7601) SP1			        PASS
@@ -38,8 +40,11 @@ Windows 10 x64 1703(15063.0)    PASS        PASS        NT
 Windows 10 x64 1709(16299.15)   PASS        PASS        PASS
 Windows 10 x64 1809(17763.2928) PASS        PASS        PASS
 Windows 10 x64 21H1(19043.1889) PASS        PASS        PASS
+
+Windows 7  x86 6.1(7601) SP1			        PASS
+Windows 10 x86 1909(18363.592)			        PASS
 ```
-2.Set POC_IP_ADDRESS and POC_UDP_PORT in global.h, use Visual Studio 2019 to compile the **Release X64** Poc driver  
+2.Set POC_IP_ADDRESS and POC_UDP_PORT in global.h, set Project->Properties->Driver Setting->Target OS VSERION as the corresponding version, use Visual Studio 2019 to compile the **Release X86/X64** Poc driver  
 ```
 Drivers can't be compiled in Debug version, 
 because the struct IO_REMOVE_LOCK has different definitions under Debug and Release.
